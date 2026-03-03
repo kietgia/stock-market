@@ -1,0 +1,47 @@
+<h2>Tạo mới cổ phiếu</h2>
+
+<form #stockForm="ngForm" (ngSubmit)="createStock(stockForm)">
+
+  <input
+    type="text"
+    name="name"
+    [(ngModel)]="name"
+    required
+    #nameRef="ngModel"
+    placeholder="Tên công ty"
+    [ngClass]="{ valid: nameRef.valid, invalid: nameRef.invalid && nameRef.touched }"
+  />
+
+  <input
+    type="text"
+    name="code"
+    [(ngModel)]="code"
+    required
+    #codeRef="ngModel"
+    placeholder="Mã cổ phiếu"
+    [ngClass]="{ changed: codeRef.dirty }"
+  />
+
+  <input
+    type="number"
+    name="price"
+    [(ngModel)]="price"
+    required
+    #priceRef="ngModel"
+    placeholder="Giá cổ phiếu"
+    [ngClass]="{ invalid: priceRef.touched && priceRef.invalid }"
+  />
+
+  <select
+    name="exchange"
+    [(ngModel)]="exchange"
+    required
+  >
+    <option value="">Chọn sàn</option>
+    <option value="HOSE">HOSE</option>
+    <option value="HNX">HNX</option>
+  </select>
+
+  <button type="submit">Create</button>
+
+</form>
