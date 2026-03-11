@@ -1,13 +1,41 @@
-<h1>Ứng dụng giao dịch chứng khoán</h1>
+<h1>Stock Market App</h1>
 
-<app-create-stock
-  (stockCreated)="addStock($event)">
-</app-create-stock>
+<app-stock-item
+  *ngFor="let stock of stocks"
+  [stock]="stock">
+</app-stock-item>
 
-<hr>
 
-<div *ngFor="let stock of stocks">
-  <app-stock-item
-    [stock]="stock">
-  </app-stock-item>
-</div>
+<h2>Create Stock Form</h2>
+
+<form [formGroup]="stockForm" (ngSubmit)="onSubmit()">
+
+  <div>
+    Name
+    <input type="text" formControlName="name">
+  </div>
+
+  <div>
+    Code
+    <input type="text" formControlName="code">
+  </div>
+
+  <div>
+    Stock Price
+    <input type="number" formControlName="price">
+  </div>
+
+  <button type="submit">Submit</button>
+
+</form>
+
+
+<p>
+Form Control value:
+{{ stockForm.value | json }}
+</p>
+
+<p>
+Form Control status:
+{{ stockForm.status }}
+</p>
