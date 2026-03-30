@@ -1,10 +1,8 @@
-export class Stock {
-  constructor(
-    public code: string,
-    public name: string,
-    public currentPrice: number,
-    public previousPrice: number,
-    public exchange: string,
-    public isFavorite: boolean = false
-  ) {}
+export interface Stock {
+  name: string;
+  code: string;
+  price: number;
+  previousPrice: number;
+  exchange: string;
+  favorite: boolean;
 }

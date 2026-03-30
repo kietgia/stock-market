@@ -1,23 +1,11 @@
-<div class="stock-card">
-
-  <h3>{{ stock.name }} ({{ stock.code }})</h3>
-
-  <p>
-    Giá hiện tại:
-    <span [ngClass]="{ positive: isPositiveChange(), negative: !isPositiveChange() }">
-      {{ stock.currentPrice | number }} VND
-    </span>
-  </p>
-
-  <p>
-    Giá trước đó:
-    {{ stock.previousPrice | number }} VND
-  </p>
-
-  <p>Sàn: {{ stock.exchange }}</p>
-
-  <button (click)="toggleFavorite()">
-    {{ stock.isFavorite ? 'Remove Favorite' : 'Add to Favorite' }}
+<div class="stock-container">
+  <div class="name">{{stock.name}} ({{stock.code}})</div>
+  <div class="price" [class.positive]="stock.price >= stock.previousPrice" 
+                     [class.negative]="stock.price < stock.previousPrice">
+    $ {{stock.price}}
+  </div>
+  <div class="exchange">Sàn: {{stock.exchange}}</div>
+  <button (click)="onToggleFavorite($event)">
+    {{stock.favorite ? 'Remove from Favorite' : 'Add to Favorite'}}
   </button>
-
 </div>

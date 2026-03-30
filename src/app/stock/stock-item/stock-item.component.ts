@@ -7,17 +7,12 @@ import { Stock } from '../../model/stock';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './stock-item.component.html',
-  styleUrl: './stock-item.component.css'
+  styleUrls: ['./stock-item.component.css']
 })
 export class StockItemComponent {
+  @Input() public stock!: Stock;
 
-  @Input() stock!: Stock;
-
-  toggleFavorite() {
-    this.stock.isFavorite = !this.stock.isFavorite;
-  }
-
-  isPositiveChange(): boolean {
-    return this.stock.currentPrice > this.stock.previousPrice;
+  onToggleFavorite(event: any) {
+    this.stock.favorite = !this.stock.favorite;
   }
 }
